@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="512" height="512" role="img" aria-label="Dhanak Samaj">
+  <rect width="160" height="160" rx="32" fill="#100f0f"/>
+  <g transform="translate(3 22) scale(.96)">
+  <path fill="#fff0d4" d="M72 2c31 2 54 23 54 53 0 26-19 47-51 57 26-16 39-35 39-57 0-23-14-41-42-53Z"/>
+  <circle fill="#fff0d4" cx="49" cy="50" r="11"/>
+  <path fill="#fff0d4" d="M17 80C31 66 47 64 61 63L116 47l-1 5C81 65 49 80 53 105 43 97 44 85 51 73 39 77 28 76 17 80Z"/>
+  <path fill="#ff952e" d="M57 61 135 34l-8-7 31 2-23 20 3-9-80 25Z"/>
+  <path fill="#ff952e" d="M3 98C12 77 29 77 51 71 41 84 18 82 3 98Z"/>
+  <path fill="#4eb677" d="M2 108C10 88 33 89 48 78 38 96 18 92 2 108Z"/>
+
+  </g>
+</svg>
