@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://www.dhanaksamaj.com/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dhanaksamaj.com/"/>
     <xhtml:link rel="alternate" hreflang="hi" href="https://www.dhanaksamaj.com/hindi.html"/>
@@ -9,6 +9,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dhanaksamaj.com/ancient-history.html"/>
     <xhtml:link rel="alternate" hreflang="hi" href="https://www.dhanaksamaj.com/hi/ancient-history.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dhanaksamaj.com/ancient-history.html"/>
+    <image:image><image:loc>https://www.dhanaksamaj.com/assets/images/gupta-archer.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/assets/images/chamba-ramayana.jpg</image:loc></image:image>
   </url>
   <url><loc>https://www.dhanaksamaj.com/national-president.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dhanaksamaj.com/national-president.html"/>
@@ -64,6 +66,130 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dhanaksamaj.com/gallery.html"/>
     <xhtml:link rel="alternate" hreflang="hi" href="https://www.dhanaksamaj.com/hi/gallery.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dhanaksamaj.com/gallery.html"/>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/7354982_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/2889442_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/6110105_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/2030306_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/capture_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/167195_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/6437099_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/9304116_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/7029651_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/892522_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/4014388_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/9671784_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/1419171_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/1624567_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/1696804_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/1977515_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/2100496_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/2438993_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/2606324_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/3295279_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/3458099_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/3675528_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/3698746_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/3994429_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/4105020_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/4151726_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/4381429_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/4890465_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/4980563_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/510504_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/5119498_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/5158534_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/5333203_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/538253_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/5479184_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/55656_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/5614180_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/5721958_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/5772427_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/5973610_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/6005407_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/6129796_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/6236930_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/6782426_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/6964564_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/7330446_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/7367925_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/7503744_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/851105_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/8763982_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/900723_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/9115353_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/9243999_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/9532279_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/9997581_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/1113415.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/1369654.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/1587424.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/1587693.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/1856858.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/1902756.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/1970743.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/2045188.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/2065439.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/2199827.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/2217513.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/2281162.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/2298519.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/2375379.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/2653272.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/271479.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/2952744.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/3240611.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/3462178.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/3608227.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/3786427.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/3798111.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/3919902.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/4019951.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/4186437.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/4271753.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/433630.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/4505441.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/4816753.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/504609.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/5119127.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/5154348.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/5163443.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/5175444.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/5367571.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/5837752.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/6063748.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/6257892.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/6272133.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/6361193.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/6371977.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/6429728.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/6438928.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/6469286.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/6522557.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/6686153.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/6996101.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/701992.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/7036943.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/7167112.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/7177290.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/7230825.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/7238018.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/7241986.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/7299252.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/7493832.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/7501005.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/7678847.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/8303112.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/8924504.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/8951188.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/8973298.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/8978843.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/9245433.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/9467785.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/9583686.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/9881844.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/9933353.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/9961934.jpg</image:loc></image:image>
   </url>
   <url><loc>https://www.dhanaksamaj.com/news.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dhanaksamaj.com/news.html"/>
@@ -119,6 +245,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dhanaksamaj.com/ancient-history.html"/>
     <xhtml:link rel="alternate" hreflang="hi" href="https://www.dhanaksamaj.com/hi/ancient-history.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dhanaksamaj.com/ancient-history.html"/>
+    <image:image><image:loc>https://www.dhanaksamaj.com/assets/images/gupta-archer.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/assets/images/chamba-ramayana.jpg</image:loc></image:image>
   </url>
   <url><loc>https://www.dhanaksamaj.com/hi/national-president.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dhanaksamaj.com/national-president.html"/>
@@ -174,6 +302,130 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dhanaksamaj.com/gallery.html"/>
     <xhtml:link rel="alternate" hreflang="hi" href="https://www.dhanaksamaj.com/hi/gallery.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dhanaksamaj.com/gallery.html"/>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/7354982_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/2889442_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/6110105_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/2030306_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/capture_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/167195_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/6437099_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/9304116_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/7029651_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/892522_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/4014388_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/9671784_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/1419171_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/1624567_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/1696804_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/1977515_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/2100496_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/2438993_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/2606324_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/3295279_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/3458099_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/3675528_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/3698746_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/3994429_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/4105020_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/4151726_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/4381429_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/4890465_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/4980563_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/510504_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/5119498_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/5158534_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/5333203_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/538253_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/5479184_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/55656_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/5614180_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/5721958_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/5772427_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/5973610_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/6005407_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/6129796_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/6236930_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/6782426_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/6964564_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/7330446_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/7367925_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/7503744_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/851105_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/8763982_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/900723_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/9115353_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/9243999_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/9532279_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/9997581_orig.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/1113415.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/1369654.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/1587424.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/1587693.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/1856858.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/1902756.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/1970743.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/2045188.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/2065439.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/2199827.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/2217513.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/2281162.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/2298519.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/2375379.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/2653272.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/271479.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/2952744.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/3240611.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/3462178.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/3608227.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/3786427.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/3798111.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/3919902.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/4019951.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/4186437.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/4271753.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/433630.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/4505441.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/4816753.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/504609.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/5119127.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/5154348.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/5163443.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/5175444.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/5367571.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/5837752.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/6063748.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/6257892.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/6272133.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/6361193.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/6371977.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/6429728.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/6438928.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/6469286.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/6522557.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/6686153.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/6996101.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/701992.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/7036943.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/7167112.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/7177290.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/7230825.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/7238018.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/7241986.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/7299252.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/7493832.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/7501005.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/7678847.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/8303112.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/8924504.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/8951188.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/8973298.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/8978843.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/9245433.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/9467785.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/9583686.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/9881844.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/9933353.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.dhanaksamaj.com/uploads/1/6/3/7/1637092/9961934.jpg</image:loc></image:image>
   </url>
   <url><loc>https://www.dhanaksamaj.com/hi/news.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dhanaksamaj.com/news.html"/>
