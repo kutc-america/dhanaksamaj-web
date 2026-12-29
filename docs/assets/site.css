@@ -352,7 +352,69 @@ blockquote:lang(hi){font-size:21px;line-height:1.6}
  @media(hover:hover){.pictures a:hover img,.strip a:hover img{transform:scale(1.035)}}
 }
 @media print{.to-top,.era-nav{display:none!important}.eras [role=tabpanel]{display:block!important}}
-.reports{margin-bottom:36px}.reports .link{display:flex;width:fit-content;margin-top:14px}
+/* News desk: keep the short flyer next to the dated reports. */
+.newsroom{padding-top:clamp(18px,2.2vw,32px)}
+.news-title,.news-links{display:flex;align-items:center;flex-wrap:wrap;gap:6px 24px}
+.news-title{justify-content:space-between}
+.news-title h1{font-size:clamp(34px,4vw,54px);text-wrap:balance}
+.news-links{border-block:1px solid var(--rule);margin:16px 0 24px;gap:0 clamp(16px,2.5vw,34px)}
+.news-links a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:500;text-decoration:none}
+.news-links a:hover,.reports a:hover{text-decoration:underline}
+.news-lead{display:grid;grid-template-columns:minmax(300px,32%) minmax(0,1fr);gap:clamp(24px,3vw,44px);padding-bottom:26px;border-bottom:1px solid var(--rule)}
+#appeal-2027{display:grid;justify-items:center;align-content:start;text-align:center;gap:12px}
+.flyer-format,#meetings time{color:var(--link);font-size:16px;font-weight:600}
+#appeal-title{font-size:clamp(25px,2.2vw,32px);margin:4px auto 8px;text-wrap:balance}
+.flyer-author{font-size:15px;line-height:1.45;text-wrap:balance}
+.flyer-image{display:block;width:min(214px,76%);font-size:15px;text-decoration:none}
+.flyer-image img{width:100%;height:auto}
+.flyer-image span{display:inline-flex;align-items:center;gap:7px;padding-top:6px}
+.flyer-image:hover span{text-decoration:underline}
+#appeal-2027 .actions{justify-content:center;margin:0;gap:4px 18px}
+#appeal-2027 .actions a{display:inline-flex;gap:6px;align-items:center;justify-content:center;min-height:44px;font-size:16px}
+#appeal-2027 .join{padding:9px 16px}
+#meetings{border-left:1px solid var(--rule);padding-left:clamp(24px,3vw,44px)}
+#meetings h2{text-wrap:balance}
+#meetings ol{margin:0;padding:0;list-style:none}
+#meetings li{padding-top:16px}
+#meetings li+li{margin-top:16px;border-top:1px solid var(--rule)}
+#meetings time{display:block;margin-bottom:4px;font-variant-numeric:tabular-nums}
+#meetings p{max-width:68ch;font-size:18px;line-height:1.55}
+#meetings p:lang(hi){line-height:1.7}
+.meeting-years{min-width:127px;color:#eebc78;font-size:15px;display:block}
+.reports{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:4%;margin:24px 0}
+.reports h2{grid-column:1/-1;margin-bottom:10px}
+.reports .link{padding:10px 0;justify-content:space-between;line-height:1.5}
+.newsroom .message2014{padding-block:28px;margin-bottom:30px}
+@media(max-width:940px){
+ .news-lead{grid-template-columns:1fr;gap:20px}
+ #appeal-2027{grid-template-columns:clamp(110px,26vw,194px) 1fr;text-align:left;align-items:center;justify-items:start;gap:12px 5%}
+ #appeal-2027 .actions{justify-content:flex-start;align-self:start}
+ .flyer-image{width:100%;grid-row:1/3;grid-column:1;text-align:center}
+ .appeal-copy{align-self:end}
+ #appeal-title{margin-inline:0}
+ #meetings{padding:20px 0 0;border:0;border-top:1px solid var(--rule)}
+ #meetings p{font-size:17px}
+}
+@media(max-width:620px){
+ .news-title h1{font-size:clamp(30px,7.6vw,36px)}
+ .news-links{margin:10px 0 18px;gap:0 16px}
+ .news-links a{font-size:15px;min-height:39px}
+ #appeal-2027{grid-template-columns:34% 1fr;gap:10px 5%}
+ .appeal-copy{align-self:center}
+ #appeal-title{font-size:clamp(21px,5.6vw,26px)}
+ .flyer-image{grid-row:1;font-size:14px}
+ .flyer-image span{gap:4px}
+ .flyer-author,.flyer-format{font-size:14px}
+ #appeal-2027 .actions{grid-column:1/-1;justify-self:stretch;justify-content:center;gap:6px 22px}
+ #meetings li{padding-top:12px}
+ #meetings li+li{margin-top:12px}
+ .reports{grid-template-columns:1fr}
+ .reports .link+.link{border-top:1px solid var(--rule)}
+}
+.language-offer{background:#21180f;border-bottom:1px solid var(--rule);display:flex;justify-content:center;align-items:center;gap:8px 22px;flex-wrap:wrap;padding:6px 12px}
+.language-offer a,.language-offer button{display:inline-flex;align-items:center;min-height:44px}
+.language-offer button{font-size:16px;color:var(--mid);text-decoration:underline;text-underline-offset:4px}
+@media print{.language-offer,.news-links{display:none}}
 .portrait,.office{overflow-wrap:anywhere}
 @media(min-width:901px) and (min-height:720px){.portrait{position:sticky;top:150px}}
 @media(max-width:720px){.story .count{display:block;width:fit-content}}
@@ -1038,3 +1100,25 @@ html:not(.js) .discussion-links .interactive,html:not(.js) .president-index{disp
 .respond>p{font-size:17px;max-width:66ch;margin:.8em 0}
 .respond .comment-length{margin-top:-12px;align-self:flex-end;font-size:15px;color:var(--mid)}
 .respond .send-note{color:var(--ink)}
+
+/* Local draft mode keeps the office delivery status visible without scripts. */
+.draft-notice{margin:16px 0 20px;border-inline-start:3px solid var(--accent);padding:10px 16px;background:#211c16;color:var(--ink);line-height:1.55;font-size:16px}
+.draft-notice a{display:block;margin-top:5px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.compose[data-mail="0"] .draft-actions .copy{background:var(--accent);color:var(--paper);font-weight:600;text-decoration:none;padding:10px 18px}
+.compose[data-mail="0"] .draft-actions .copy:hover{background:var(--orange)}
+
+.compose .form-extra{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);pointer-events:none}
+.compose .form-warning{border-inline-start:3px solid #ff986d;padding:10px 14px;background:#291c17;color:#ffdcc9;font-weight:600}
+.compose [aria-invalid="true"]{border-color:#ff986d}
+.held-comment{font-style:italic;color:var(--mid)}
+
+/* Align small controls with both Latin and Devanagari text. */
+.ui-icon{display:inline-block;vertical-align:-.16em;width:1.05em;height:1.05em;flex:none;pointer-events:none}
+.icon-external{width:.92em;height:.92em;vertical-align:-.08em}
+dialog .expand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:500;min-height:46px;padding:8px 16px}
+dialog .expand:hover{text-decoration:underline;text-underline-offset:4px}
+dialog .expand .icon-expand{width:17px;height:17px}
+dialog .close,dialog [data-step],.slidekeys button,#finder form button{display:inline-grid;place-items:center;min-width:44px;min-height:44px}
+dialog .close .icon-close,#finder .icon-close{width:20px;height:20px}
+dialog [data-step] .ui-icon,.slidekeys .ui-icon,.to-top .ui-icon{width:22px;height:22px}
+dialog:not(#finder) :focus-visible{outline:2px solid var(--link);outline-offset:-3px}
