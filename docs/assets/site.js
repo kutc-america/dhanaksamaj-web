@@ -2,8 +2,59 @@
 (() => {
  const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
  const hi=document.documentElement.lang==='hi';
+ // Language choice is local. Only an explicit preference can change a direct home visit.
+ function editionChoice(saved,zone,language,direct){
+   if(saved==='hi')return direct?'return-hi':'stay';
+   if(saved==='en')return 'stay';
+   return ['Asia/Kolkata','Asia/Calcutta'].includes(zone)||/^hi(?:-|$)/i.test(language)?'offer':'stay';
+ }
+ function setupEdition(){
+   const alternate=$('.language a');
+   if(!alternate||location.protocol!=='https:'||window.top!==window.self)return;
+   const key='aido-language';
+   const remember=lang=>{try{localStorage.setItem(key,lang)}catch{}};
+   const choose=event=>{
+     if(!event.defaultPrevented&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey)
+       remember(event.currentTarget.lang);
+   };
+   alternate.addEventListener('click',choose);
+   if(hi)return;
+   let saved='',zone='';
+   try{saved=localStorage.getItem(key)}catch{}
+   if(!saved)try{zone=Intl.DateTimeFormat().resolvedOptions().timeZone}catch{}
+   const direct=document.body.dataset.page==='home'&&location.pathname==='/'&&
+     !location.hash&&!location.search&&!document.referrer&&
+     window.performance?.getEntriesByType?.('navigation')?.[0]?.type==='navigate';
+   const action=editionChoice(saved,zone,navigator.language||'',direct);
+   if(action==='return-hi'){
+     location.replace(alternate.href);
+     return;
+   }
+   if(action!=='offer')return;
+   try{if(sessionStorage.getItem('aido-offered-hi'))return}catch{}
+   const offer=document.createElement('aside'),read=alternate.cloneNode(false),keep=document.createElement('button');
+   offer.className='language-offer';
+   offer.setAttribute('aria-label','Language preference');
+   read.textContent='हिन्दी में पढ़ें';
+   read.className='join';
+   read.addEventListener('click',choose);
+   keep.type='button';
+   keep.textContent='Keep English';
+   keep.onclick=()=>{
+     remember('en');
+     offer.remove();
+     $('#main').focus({preventScroll:true});
+   };
+   offer.append(read,keep);
+   $('#main').before(offer);
+   try{sessionStorage.setItem('aido-offered-hi','1')}catch{}
+   window.addEventListener('pageshow',()=>{try{if(localStorage.getItem(key))offer.remove()}catch{}});
+ }
+ setupEdition();
  const t=(en,hindi)=>hi?hindi:en;
  document.documentElement.classList.add('js');
+ const fonts=$('link[data-fonts]');
+ if(fonts)fonts.media='all';
  const ticker=$('.ticker'),motion=$('.motion'),reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
  let stopped=false;
  try{stopped=sessionStorage.getItem('aido-paused')==='true'}catch{}
@@ -92,6 +143,7 @@
  const assets=new URL('..',document.currentScript.src);
  let searchIndex;
  const extra={
+  'section-meetings':'JP Nadda J P Nadda Amit Shah home minister cabinet BJP delegation Dhanak Samaj जेपी नड्डा अमित शाह गृह मंत्री प्रतिनिधिमंडल धानक समाज',
   'section-message-2014':'pm prime minister manmohan singh पीएम प्रधान मंत्री',
   'section-year-2001':'registration number NGO registered society certificate पंजीकरण प्रमाण पत्र',
   'section-year-2012':'blog archive blogspot 2 may मई ब्लॉग',
@@ -235,8 +287,8 @@
  const scrollState=()=>{up.hidden=window.scrollY<Math.min(620,innerHeight)};
  scrollState();window.addEventListener('scroll',scrollState,{passive:true});
  const reflectLocation=id=>{
-   if(/^comments-\d{4}$/.test(id)||id.startsWith('region-')||id.startsWith('lookup-')||document.getElementById(id)||['membership','blog','help','donation','media'].includes(id))all('.language a').forEach(a=>a.hash=id);
-   else all('.language a').forEach(a=>a.hash='');
+   if(/^comments-\d{4}$/.test(id)||id.startsWith('region-')||id.startsWith('lookup-')||document.getElementById(id)||['membership','blog','help','donation','media'].includes(id))all('.language a,.language-offer a').forEach(a=>a.hash=id);
+   else all('.language a,.language-offer a').forEach(a=>a.hash='');
  };
  const keepLocation=()=>{
    const id=hash();
@@ -577,14 +629,47 @@
  const normalDigits=value=>value.replace(/[०-९]/g,normalDigit);
  all('.compose').forEach(form=>{
    const f=form.elements, review=form.querySelector('.review'), draft=review.querySelector('textarea'),send=review.querySelector('.send'),status=review.querySelector('output');
-   const note=review.querySelector('.send-note'),openLabel=send.textContent;
+   const note=review.querySelector('.send-note'),openLabel=send?.textContent;
+   const warning=form.querySelector('.form-warning');
+   const messages={
+    empty:t('Please enter a name or message in words.','कृपया नाम या संदेश शब्दों में लिखें।'),
+    contact:t('Leave email addresses and phone numbers out of public comments.','सार्वजनिक टिप्पणी में ईमेल या फ़ोन नंबर न लिखें।'),
+    link:t('Remove links from public comments and names. Use at most one reference link in a private enquiry.','सार्वजनिक टिप्पणियों और नाम में लिंक न डालें। निजी पूछताछ में अधिकतम एक लिंक रखें।'),
+    repetition:t('Please remove repeated words or characters.','कृपया बार-बार दोहराए गए शब्द या अक्षर हटाएँ।'),
+    promotion:t('Please remove advertising or promotional offers.','कृपया विज्ञापन या प्रचार सामग्री हटाएँ।'),
+    abuse:t('Please remove abusive language. You can describe an incident without quoting insults.','कृपया अपशब्द हटाएँ। गाली दोहराए बिना घटना का विवरण लिख सकते हैं।'),
+    attack:t('Please describe your concern without insults or threats.','कृपया बिना अपमान या धमकी के अपनी बात लिखें।')
+   };
+   function warn(text,field){
+    warning.textContent=text;warning.hidden=false;
+    if(field){field.setAttribute('aria-invalid','true');field.focus()}
+    warning.scrollIntoView({block:'nearest'});
+   }
+   function permitted(){
+    if(form.querySelector('[data-trap]').value || typeof window.aidoScreen!=='function'){
+     warn(t('Unable to check this draft. Refresh the page and try again.','मसौदे की जाँच नहीं हो सकी। पृष्ठ फिर से खोलकर कोशिश करें।'));return false;
+    }
+    const comment=form.dataset.kind==='comment';
+    for(const field of form.querySelectorAll('[name="fullname"],[name="message"],[name="reason"],[name="city"],[name="address"],[name="caste"]')){
+     if(!field.value.trim())continue;
+     const code=window.aidoScreen(field.value,comment,field.name==='fullname');
+     if(!code)continue;
+     // Private reports of discrimination can quote what was said.
+     if(['attack','abuse'].includes(code)&&field.name==='message'&&['rights','help'].includes(f.subject?.value))continue;
+     const details=field.closest('details');if(details)details.open=true;
+     warn(messages[code],field);return false;
+    }
+    return true;
+   }
    const meter=form.querySelector('.comment-length span');
    if(meter){
     const count=()=>meter.textContent=f.message.value.length+' / '+f.message.maxLength;
     f.message.addEventListener('input',count);count();
    }
    const refresh=()=>{
-     note.textContent='';review.hidden=true;send.removeAttribute('href');draft.value='';status.textContent='';
+     warning.hidden=true;warning.textContent='';
+     form.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));
+     note.textContent='';review.hidden=true;send?.removeAttribute('href');draft.value='';status.textContent='';
      form.querySelectorAll('[data-amount]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.amount===f.amount.value)));
    };
    if(f.subject){
@@ -621,7 +706,7 @@
      const row=add('div',''),label=document.createElement('b');
      label.textContent=title;row.append(label,document.createTextNode(input.value.trim()));
     }
-    add('p',t('Confirm the mailing address and membership terms with info@dhanaksamaj.com.','आवेदन भेजने से पहले info@dhanaksamaj.com से डाक पते और सदस्यता की शर्तों की पुष्टि करें।'));
+    add('p',t('Confirm the mailing address and membership terms with your representative.','आवेदन भेजने से पहले अपने प्रतिनिधि से डाक पते और सदस्यता की शर्तों की पुष्टि करें।'));
     add('footer',t('Date','दिनांक')).append(Object.assign(document.createElement('span'),{textContent:t('Applicant’s Signature','आवेदक के हस्ताक्षर')}));
     document.querySelector('.printsheet')?.remove();document.body.append(sheet);
     document.body.classList.add('printing');
@@ -631,10 +716,10 @@
    };
    form.onsubmit=event=>{
     event.preventDefault();
-    if(form.querySelector('button.join:not([type])').disabled)return;
+    if(form.querySelector('button.join:not([type])').disabled||!permitted())return;
     const lines=[];
     const title=f.subject?f.subject.selectedOptions[0].text:form.dataset.title;
-    for(const input of form.querySelectorAll('[name]:not([data-paper])')){
+    for(const input of form.querySelectorAll('[name]:not([data-paper]):not([data-trap])')){
       let v=input.value.trim();
       if(input.required&&!v)return invalid(input,t('Please complete this field.','कृपया यह जानकारी भरें।'));
       if(form.dataset.kind==='comment'&&/@|(?:\p{Nd}[ .()+-]*){7}/u.test(v))
@@ -659,25 +744,30 @@
     if(form.dataset.kind==='donate')lines.push('',t('Please let me know how to contribute and obtain a receipt.','कृपया दान की प्रक्रिया और रसीद की जानकारी दें।'));
     const message=title+'\n\n'+lines.join('\n');
     draft.value=message;
-    const to='mailto:info@dhanaksamaj.com?subject='+encodeURIComponent(title);
-    const full=to+'&body='+encodeURIComponent(message);
-    const long=full.length>2000;
-    send.href=long?to:full;
-    send.hidden=false;
-    send.textContent=openLabel;
-    const copy=form.querySelector('.copy');
-    if(long)send.before(copy);else send.after(copy);
-    note.textContent=long
-      ?t('This message is long. Copy it first, then open your email app, paste it and press Send.','संदेश लंबा है। पहले इसे कॉपी करें। फिर ईमेल ऐप खोलें, संदेश पेस्ट करें और भेजें।')
-      :t('Your email app will open a draft. Press Send there to reach the office.','ईमेल ऐप में आपका संदेश खुलेगा। कार्यालय को भेजने के लिए वहाँ भेजें बटन दबाएँ।');
-    if(form.dataset.kind==='comment'&&!direct){
-      note.textContent=t('Nothing has been sent yet. ','अभी कुछ नहीं भेजा गया है। ')+note.textContent;
+    if(!send){
+      note.textContent=t('Nothing has been sent. Copy your draft before leaving this page.','अभी कुछ नहीं भेजा गया है। पृष्ठ छोड़ने से पहले मसौदा कॉपी कर लें।');
+    }else{
+      const to='mailto:info@dhanaksamaj.com?subject='+encodeURIComponent(title);
+      const full=to+'&body='+encodeURIComponent(message);
+      const long=full.length>2000;
+      send.href=long?to:full;
+      send.hidden=false;
+      send.textContent=openLabel;
+      const copy=form.querySelector('.copy');
+      if(long)send.before(copy);else send.after(copy);
+      note.textContent=long
+        ?t('This message is long. Copy it first, then open your email app, paste it and press Send.','संदेश लंबा है। पहले इसे कॉपी करें। फिर ईमेल ऐप खोलें, संदेश पेस्ट करें और भेजें।')
+        :t('Your email app will open a draft. Press Send there to reach the office.','ईमेल ऐप में आपका संदेश खुलेगा। कार्यालय को भेजने के लिए वहाँ भेजें बटन दबाएँ।');
+      if(form.dataset.kind==='comment'&&!direct){
+        note.textContent=t('Nothing has been sent yet. ','अभी कुछ नहीं भेजा गया है। ')+note.textContent;
+      }
     }
     status.textContent='';
     if(direct){
       direct.disabled=false;
       direct.hidden=!form.dataset.endpoint||needsReply();
       if(needsReply())note.textContent+=' '+t('For direct submission, enter an email address or phone number so the office can reply.','वेबसाइट से सीधे भेजने के लिए अपना ईमेल या फ़ोन नंबर लिखें ताकि कार्यालय जवाब दे सके।');
+      else if(!send)note.textContent=t('Review your draft before sending it to AIDO.','संगठन को भेजने से पहले मसौदा जाँच लें।');
       else note.textContent=t('Send directly to AIDO or use email. ','संगठन को सीधे भेजें या ईमेल का उपयोग करें। ')+note.textContent;
     }
     review.hidden=false;draft.focus({preventScroll:true});
@@ -700,13 +790,21 @@
     form.addEventListener('input',()=>{if(!busy)previewButton.disabled=false});
     form.addEventListener('change',()=>{if(!busy)previewButton.disabled=false});
     direct.onclick=async()=>{
-     if(!ready||busy||direct.hidden||needsReply()||direct.disabled||review.hidden||!draft.value||!form.reportValidity())return;
+     if(!ready||busy||direct.hidden||needsReply()||direct.disabled||review.hidden||!draft.value||!form.reportValidity()||!permitted())return;
+     const key='aido-last-attempt';
+     let last=window.aidoLastAttempt||0;
+     try{last=Math.max(last,Number(sessionStorage.getItem(key))||0)}catch{}
+     if(Date.now()-last<30000){
+      status.textContent=t('Please wait 30 seconds before sending again.','फिर से भेजने से पहले 30 सेकंड प्रतीक्षा करें।');return;
+     }
+     window.aidoLastAttempt=Date.now();
+     try{sessionStorage.setItem(key,String(window.aidoLastAttempt))}catch{}
      const data={subject:draft.value.split('\n')[0],message:draft.value,category:form.dataset.kind};
      if(f.email?.value)data.email=f.email.value.trim();
      const controller=new AbortController();
      const controls=[...form.querySelectorAll('button,input,select,textarea:not([readonly])')].filter(el=>!el.disabled);
      busy=true;
-     controls.forEach(el=>el.disabled=true);send.hidden=true;
+     controls.forEach(el=>el.disabled=true);if(send)send.hidden=true;
      status.textContent=t('Sending…','भेजा जा रहा है…');
      const timer=setTimeout(()=>controller.abort(),15000);
      let accepted=false;
@@ -719,7 +817,8 @@
       status.textContent=form.dataset.kind==='comment'?t('Comment submitted for editorial review.','टिप्पणी समीक्षा के लिए भेज दी गई है।'):t('Message submitted for delivery. Please wait for the office to reply.','संदेश भेज दिया गया है। कृपया कार्यालय के जवाब की प्रतीक्षा करें।');
      }catch{
       status.textContent=t('Delivery could not be confirmed. You can copy the message or use your email app.','संदेश भेजने की पुष्टि नहीं हुई। संदेश कॉपी करें या अपने ईमेल ऐप से भेजें।');
-      send.hidden=false;
+      if(send)send.hidden=false;
+      else status.textContent=t('Delivery could not be confirmed. Copy your draft to keep it.','संदेश भेजने की पुष्टि नहीं हुई। मसौदा कॉपी करके रख लें।');
      }finally{
       clearTimeout(timer);busy=false;
       controls.forEach(el=>el.disabled=false);direct.disabled=accepted;previewButton.disabled=accepted;
