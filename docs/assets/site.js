@@ -54,7 +54,25 @@
  const t=(en,hindi)=>hi?hindi:en;
  document.documentElement.classList.add('js');
  const fonts=$('link[data-fonts]');
- if(fonts)fonts.media='all';
+ const lightData=navigator.connection?.saveData||['slow-2g','2g'].includes(navigator.connection?.effectiveType);
+ if(fonts&&!lightData)fonts.media='all';
+ if(lightData)all('img[loading="lazy"]').forEach(el=>el.setAttribute('fetchpriority','low'));
+ const calendar=$('[data-calendar]'),community=$('[data-community-events]');
+ if(calendar||community){
+  function upcoming(){
+   const now=new Date(Date.now()+330*60000).toISOString().slice(0,10);
+   if(community){
+    for(const item of community.querySelectorAll('li'))item.hidden=item.querySelector('time').dateTime<now;
+    community.hidden=!community.querySelector('li:not([hidden])');
+   }
+   if(!calendar)return;
+   for(const row of calendar.children)row.hidden=row.querySelector('time').dateTime<now;
+   calendar.hidden=!calendar.querySelector('li:not([hidden])');
+   $('[data-calendar-past]').hidden=!calendar.hidden;
+  }
+  upcoming();window.addEventListener('pageshow',upcoming);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)upcoming()});
+ }
  const ticker=$('.ticker'),motion=$('.motion'),reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
  let stopped=false;
  try{stopped=sessionStorage.getItem('aido-paused')==='true'}catch{}
@@ -126,12 +144,22 @@
  const normalDigit=d=>String(d.charCodeAt(0)-0x966);
  const searchWords=s=>normQuery(s).replace(/[०-९]/g,normalDigit)
    .replace(/['’]/g,'').replace(/[.,&·()—–-]+/g,' ').replace(/\s+/g,' ').trim();
+ // Search equivalents only. Keep spellings and numbering from the original register.
+ const variant=new Map(Object.entries({
+  bagdi:'bagri',baagri:'bagri', 'बागरी':'बागडी', 'इंदोरा':'इन्दोरा',
+  nugariya:'nugaria',ninaniya:'ninania',suraliya:'suralia',bamaniya:'bamania',
+  kayat:'kayath',bhasodh:'bhasod',bhasor:'bhasod',khanagwal:'khangwal',
+  mundariya:'mundaria',katariya:'kataria',tur:'toor',siwaan:'siwan',
+  kiraar:'kirar', 'खुंडिया':'खुन्डिया','मुंदरिया':'मुन्दरिया'
+ }));
+ const lookupWords=s=>searchWords(s).split(' ').map(w=>variant.get(w)||w).join(' ');
+ const familyQuery=s=>lookupWords(s).split(' ').filter(w=>!['gotra','gotras','gotre','gotr','gotar','गोत्र','गोतर'].includes(w)).join(' ');
  const names=all('.families li'),gq=$('#gotra-query');
  if(gq){
   const match=()=>{
-   const q=normQuery(gq.value);let total=0;
+   const q=familyQuery(gq.value);let total=0;
    names.forEach(item=>{
-    item.hidden=!normQuery(item.textContent).includes(q);
+    item.hidden=!lookupWords(item.textContent).includes(q);
     if(!item.hidden)total++;
    });
    $('.lookup output').textContent=total?total+' / '+names.length:t('No match. Try a shorter spelling.','नाम नहीं मिला। कम अक्षरों से खोजें।');
@@ -149,16 +177,19 @@
   'section-year-2012':'blog archive blogspot 2 may मई ब्लॉग',
   'section-message':'president speech yogesh kirar राष्ट्रीय अध्यक्ष भाषण',
   'section-paper':'join aido membership form docx print आवेदन फॉर्म',
-  'section-jobs':'job recruitment NCS employment career sarkari naukri रोजगार नौकरी भर्ती',
-  'section-education':'scholarship scholarships छात्रवृत्ति वजीफा',
+  'section-jobs':'job recruitment NCS SSC employment career sarkari naukri naukari bharti रोजगार नौकरी भर्ती',
+  'section-education':'scholarship scholarships छात्रवृत्ति वजीफा chhatravritti vajifa post matric PMS SC',
+  'section-calendar':'exam date pariksha bharti sarkari naukri परीक्षा भर्ती UPSC 2027 IAS CAPF calendar',
+  'section-correspondence':'modi ke patra chitthi letters प्रधानमंत्री पत्र मोदी के पत्र',
+  'section-gotra':'52 gotra gotre gotar gotr gotra list gotra suchi surname गोत्र सूची गोतर',
   'profile':'download organization profile brochure संस्था विवरण पीडीएफ डाउनलोड',
   'achievements':'recognition milestones 25 years registration 2001 2026 achievements उपलब्धियाँ सम्मान पंजीकरण रजत जयंती',
   'about':'about us founder dharam pal kirar history परिचय संस्थापक धर्मपाल किरार',
   'resources':'jobs career education sarkari naukri UPSC DIKSHA NCS NSP employment scholarships syllabus courses books पढ़ाई नौकरी छात्रवृत्ति',
-  'records':'2001 2010 2014 letter manmohan singh प्रमाणपत्र डॉ मनमोहन सिंह',
+  'records':'2001 2010 2014 letter manmohan singh प्रमाणपत्र डॉ मनमोहन सिंह archive dastavej dastavez दस्तावेज',
   'office-bearers':'leaders committee directory representatives पदाधिकारी संपर्क अध्यक्ष सदस्य सूची',
   'join-us':'application download pdf docx forms member join सदस्यता आवेदन फॉर्म फ़ॉर्म',
-  'ancient-history':'52 gotra gotras gotre family names surnames गोत्र',
+  'ancient-history':'52 gotra gotras gotre family names surnames गोत्र itihas itihaas ka itihas इतिहास का इतिहास',
   'post':'2010 2018 comments archive replies टिप्पणियाँ',
   'news':'पत्र समाचार press clippings newspapers manmohan singh 2014 prime minister letter मनमोहन सिंह प्रधानमंत्री',
   'contact':'mail email help phone number mobile सहायता संपर्क ईमेल फ़ोन नंबर मोबाइल',
@@ -182,7 +213,7 @@
   blogs:['Blog','Blogs','ब्लॉग'],post:['Comments','Discussion','2010 Blog','Old Blog','मूल चर्चा','पुराना ब्लॉग','टिप्पणियाँ','चर्चा'],
   contact:['Contact','Contact Us','संपर्क','संपर्क करें']
  };
- const brandPrefix=/^(?:dhanak ?samaj|धा?नक समाज|aido) /;
+ const brandPrefix=/^(?:dha+nak ?sama+j|धा?नक समाज|aido|dhanak|धानक) /;
  const quick=Array.from(matches.children);
  const searchFeedback=$('#finder output'),retry=$('#retry-search');
  const topicsURL=new URL(document.currentScript.dataset.topics,document.currentScript.src);
@@ -204,7 +235,10 @@
  retry.onclick=()=>{loadTopics();runSearch();query.focus()};
  matches.addEventListener('click',event=>{if(event.target.closest('a'))finder.close()});
  function runSearch(){
-  const raw=searchWords(query.value).replace(/\ba i d o\b/g,'aido'),q=raw.replace(brandPrefix,''),terms=q.split(/\s+/),seen=new Set();
+  const raw=lookupWords(query.value).replace(/\ba i d o\b/g,'aido');
+  const trimmed=raw.replace(brandPrefix,'');
+  const q=['dhanak samaj','धानक समाज','धनक समाज'].includes(raw)?raw:trimmed;
+  const terms=q.split(/\s+/),seen=new Set();
   retry.hidden=!failed;
   if(!q||failed||!window.aidoTopics){
    if(matches.firstElementChild!==quick[0]){
@@ -219,10 +253,13 @@
   const scored=[];
   searchIndex??=Object.entries(window.aidoTopics).map(([key,pair])=>{
    const [path,name,desc]=pair[hi?1:0];
-   const title=searchWords(pair.map(r=>r[1]).join(' '));
-   const aliases=key.startsWith('section-region-')?'state president office bearers representative प्रदेश अध्यक्ष प्रतिनिधि':extra[key]||'';
-   const names=[...pair.map(r=>r[1]),...(shortcuts[key]||[])].map(searchWords);
-   const text=names.join(' ')+' '+searchWords(pair.map(r=>r[2]).join(' ')+' '+aliases);
+   const title=lookupWords(pair.map(r=>r[1]).join(' '));
+   const aliases=key.startsWith('section-letter-')?
+    (key==='section-letter-2020-11'?'Amit Shah अमित शाह गृह मंत्री home minister दीवाली':'Narendra Modi PM Prime Minister नरेंद्र मोदी नरेन्द्र मोदी प्रधानमंत्री')+' letter पत्र patra chitthi '+
+    ({'2018-11':'दीवाली','2019-01':'Ayushman Bharat आयुष्मान भारत','2019-06':'chunav election elections','2021-01':'New Year नया साल नववर्ष'}[key.slice(-7)]||''):
+    key.startsWith('section-region-')?'state president office bearers representative प्रदेश अध्यक्ष प्रतिनिधि':extra[key]||'';
+   const names=[...pair.map(r=>r[1]),...(shortcuts[key]||[])].map(lookupWords);
+   const text=names.join(' ')+' '+lookupWords(pair.map(r=>r[2]).join(' ')+' '+aliases);
    return {key,path,name,desc,title,text,names};
   });
   const exactLabel=searchIndex.some(item=>item.names.includes(q));
@@ -461,8 +498,8 @@
      const el=document.createElement('span'),person=document.createElement('strong');
      person.textContent=name;el.append(role+' · ',person);regionalResult.append(el);
     };
-    line(t('State President','प्रदेश अध्यक्ष'),chosen.dataset.president);
-    if(chosen.dataset.youth)line(t('Youth President','युवा अध्यक्ष'),chosen.dataset.youth);
+    line(t('State Representative','प्रदेश प्रतिनिधि'),chosen.dataset.president);
+    if(chosen.dataset.youth)line(t('Youth Representative','युवा प्रतिनिधि'),chosen.dataset.youth);
     const note=document.createElement('small');
     note.textContent=t('Please confirm current appointments with the office.','वर्तमान पदाधिकारियों की पुष्टि कार्यालय से करें।');
     regionalResult.append(note);
@@ -602,6 +639,12 @@
       filter();field.scrollIntoView({block:'center'});
     }
   };
+  if($('.archive-page'))window.addEventListener('hashchange',()=>{
+   const target=document.getElementById(hash());
+   if(target?.closest('[data-entry], [data-group]')&&field.value){
+    clear();target.scrollIntoView({block:'start'});
+   }
+  });
   if(region)all('.directory-links a').forEach(link=>link.addEventListener('click',clear));
   if(region)region.onchange=()=>{
     field.value='';filter();
