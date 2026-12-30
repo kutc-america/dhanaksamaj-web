@@ -177,8 +177,6 @@ html:has(dialog[open]){overflow:hidden}
  .js .bar:not(.open){display:none}
  .bar nav>a,.bar summary{padding:9px 0}
  .bar nav>a:last-child{display:block;color:var(--accent)}
- .bar details[open]{grid-column:1/-1;grid-row:1}
- .bar details div{position:static;border:0;width:auto;padding:0 10px}
  .columns{display:block}
  .slides{height:calc(64vw + 56px);margin:0}
  .slides figcaption{height:56px;padding-left:var(--edge);padding-right:106px}
@@ -603,7 +601,7 @@ blockquote:lang(hi){font-size:21px;line-height:1.6}
 .compose textarea{resize:vertical}
 .amounts+label{margin-top:-6px}
 .amounts button{min-height:44px;font-variant-numeric:tabular-nums}
-.mobile-tools{display:none}
+.mobile-tools,.bar nav>a.mobile-section{display:none}
 body:lang(hi),[lang=hi]{font-family:'Kohinoor Devanagari','Noto Sans Devanagari','Nirmala UI',sans-serif}
 body:lang(hi) p{line-height:1.82}
 body:lang(hi) input,body:lang(hi) select,body:lang(hi) textarea{line-height:1.65}
@@ -635,21 +633,27 @@ body:lang(hi) input,body:lang(hi) select,body:lang(hi) textarea{line-height:1.65
  .postmeta span{width:100%}
  .mast .menu[aria-expanded=true] span{transform:rotate(45deg);box-shadow:none}
  .mast .menu[aria-expanded=true] span:after{content:"";display:block;height:2px;background:currentColor;transform:rotate(90deg)}
- .js .bar.open{position:absolute;left:0;right:0;top:100%;overscroll-behavior:contain;max-height:calc(100dvh - 112px);background:#171411;box-shadow:0 14px 25px #0008}
- .bar nav{gap:0 18px;padding-top:0;font-size:16px}
- .bar nav>a,.bar summary{display:flex;align-items:center;min-height:47px;border-bottom:1px solid var(--rule)}
- .bar nav>a:last-child{display:none}
- .bar details[open]{grid-row:auto}
- .bar details[open] summary:after{transform:rotate(225deg);margin-bottom:-4px}
- .mobile-tools{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px 0;color:var(--link);font-weight:500;font-size:15px}
- .mobile-tools .join{padding:10px 15px;color:#201104}
+ /* One scrolling panel. Section links never move underneath a finger on tap. */
+ .js .bar.open{position:absolute;inset:100% 0 auto;overflow-y:auto;overscroll-behavior:contain;
+   max-height:calc(100vh - 112px);max-height:calc(100dvh - 112px);
+   padding-bottom:env(safe-area-inset-bottom,0px);background:#171411;box-shadow:0 14px 25px #0008}
+ .bar nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;padding:0 0 12px;font-size:16px;align-items:stretch}
+ .bar nav>details,.bar nav>a.desktop-directory,.bar nav>a:last-child{display:none}
+ .bar nav>a,.bar nav>a.mobile-section{display:flex;align-items:center;min-height:46px;line-height:1.35;padding:8px 0;
+   border-bottom:1px solid var(--rule);overflow-wrap:anywhere;touch-action:manipulation}
+ .bar nav>a[aria-current]:after{height:2px}
+ .bar nav>a:active,.mobile-tools a:active{background:#362717}
+ .mobile-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;
+   border-bottom:1px solid var(--rule);color:var(--link);font-weight:500;font-size:15px;line-height:1.3}
+ .mobile-tools a{display:flex;align-items:center;min-height:44px}
+ .mobile-tools .join{padding:8px 14px;color:#201104;font-size:15px}
+ @media(min-width:600px){.bar nav{grid-template-columns:repeat(4,minmax(0,1fr))}}
  .mast .launch-search,.mast .menu,.language a{display:flex;align-items:center;justify-content:center;min-height:44px}
  .menu span{width:100%}
  .mast .launch-search{width:36px}
- .mast .menu{width:38px}
- .js .bar details a{padding-block:11px}
+ .mast .menu{width:44px;padding-inline:9px}
  .office .preview{max-width:210px}
- .js .menu{padding-right:3px}
+ .js .mast .menu{padding-inline:9px}
  .reading:lang(hi),.thread:lang(hi){font-size:18px}
  .actions .link:lang(hi){line-height:1.6}
  .optional summary,.projects summary,.respond summary{font-size:16px}
@@ -657,7 +661,7 @@ body:lang(hi) input,body:lang(hi) select,body:lang(hi) textarea{line-height:1.65
  .routes{gap:12px 18px}
 }
 @media(max-width:360px){
- .mast{gap:4px}.mast .launch-search{width:30px}.language a{padding-inline:6px}
+ .mast{gap:4px}.mast .launch-search{width:32px}.language a{padding-inline:6px}
  .brand{font-size:18px}.brand .navmark{width:32px}
  .story .count{display:block;margin:10px 0 0}
  .facsimiles{gap:9px}
@@ -1122,3 +1126,12 @@ dialog .close,dialog [data-step],.slidekeys button,#finder form button{display:i
 dialog .close .icon-close,#finder .icon-close{width:20px;height:20px}
 dialog [data-step] .ui-icon,.slidekeys .ui-icon,.to-top .ui-icon{width:22px;height:22px}
 dialog:not(#finder) :focus-visible{outline:2px solid var(--link);outline-offset:-3px}
+
+@media screen and (max-width:350px){
+ .mast{width:calc(100% - 20px);gap:2px}
+ .mast .brand{font-size:17px}
+ .mast .navmark{width:29px;margin-right:4px}
+ .mobile-tools,.bar nav{width:calc(100% - 28px);column-gap:12px}
+ .mobile-tools,.mobile-tools .join{font-size:14px}
+ .mobile-tools .join{padding-inline:10px}
+}
